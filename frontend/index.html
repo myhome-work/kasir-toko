@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasir Toko</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Kasir Toko</h1>
+
+      <section>
+        <h2>Tambah Barang</h2>
+        <form id="form-barang">
+          <input type="text" id="nama" placeholder="Nama barang" required />
+          <input type="number" id="harga" placeholder="Harga" min="1" required />
+          <input type="number" id="stok" placeholder="Stok" min="0" required />
+          <button type="submit">Simpan Barang</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Daftar Barang</h2>
+        <table border="1" cellpadding="6">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>Harga</th>
+              <th>Stok</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-barang"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Buat Transaksi</h2>
+        <form id="form-transaksi">
+          <input type="number" id="barang-id" placeholder="ID Barang" min="1" required />
+          <input type="number" id="jumlah" placeholder="Jumlah" min="1" required />
+          <button type="submit">Beli</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Riwayat Transaksi</h2>
+        <table border="1" cellpadding="6">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Barang</th>
+              <th>Jumlah</th>
+              <th>Total Harga</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-transaksi"></tbody>
+        </table>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
