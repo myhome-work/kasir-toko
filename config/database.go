@@ -15,7 +15,7 @@ func ConnectDB() {
     host := getEnv("DB_HOST", "db")
     port := getEnv("DB_PORT", "5432")
     user := getEnv("DB_USER", "postgres")
-    password := getEnv("DB_PASSWORD", "280210")
+    password := getEnv("DB_PASSWORD", "pw_sql_mu")
     dbname := getEnv("DB_NAME", "kasir_toko")
 
     connStr := fmt.Sprintf(
