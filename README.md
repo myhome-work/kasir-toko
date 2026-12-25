@@ -95,6 +95,7 @@ Untuk deployment di server Linux seperti Debian:
 ```text npm run build ```
 
 2.Jalankan binary backend Go (misalnya sebagai service systemd).
+
 3.Konfigurasi Nginx sebagai reverse proxy untuk menyajikan hasil build frontend (frontend/dist) dan meneruskan request API ke backend Go melalui HTTPS di port 8443.
 
 ## Endpoint API
