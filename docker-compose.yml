@@ -1,9 +1,10 @@
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: "280210"
+      POSTGRES_PASSWORD: "pw_sql_mu"
       POSTGRES_DB: kasir_toko
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -13,17 +14,17 @@ services:
 
   api:
     build: .
+    restart: unless-stopped
     depends_on:
       - db
     environment:
       DB_HOST: db
       DB_PORT: "5432"
       DB_USER: postgres
-      DB_PASSWORD: "280210"
+      DB_PASSWORD: "pw_sql_mu"
       DB_NAME: kasir_toko
     ports:
       - "8080:8080"
-    restart: on-failure
 
 volumes:
   pgdata:
