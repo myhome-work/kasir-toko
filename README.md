@@ -66,7 +66,6 @@ DB_USER=postgres
 DB_PASSWORD=ganti_dengan_password_kamu
 DB_NAME=kasir_toko
 ```
-Catatan: Jangan pernah meng-commit file .env ke GitHub.
 
 3. Jalankan PostgreSQL dengan Docker
 ```text docker compose up -d ```
