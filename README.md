@@ -41,16 +41,15 @@ kasir-toko/
 ├── .env.example        # Contoh variabel environment (tanpa password asli)
 ├── schema.sql          # Struktur tabel PostgreSQL
 └── main.go             # Entry point server Go
-
-Prasyarat
-
+```
+## Prasyarat
 Pastikan di komputer atau server sudah terpasang:
 - Go
 - Node.js & npm
 - Docker & Docker Compose
 - Git
 
-Cara Menjalankan (Full Setup)
+## Cara Menjalankan (Full Setup)
 1. Clone Repository
 git clone [https://github.com/myhome-work/kasir-toko.git](https://github.com/myhome-work/kasir-toko.git)
 cd kasir-toko
@@ -60,56 +59,59 @@ Buat file .env di folder utama proyek (atau salin dari .env.example jika tersedi
 cp .env.example .env
 
 Isi dengan konfigurasi database kamu sendiri:
+```text
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=ganti_dengan_password_kamu
 DB_NAME=kasir_toko
-
+```
 Catatan: Jangan pernah meng-commit file .env ke GitHub.
 
 3. Jalankan PostgreSQL dengan Docker
-docker compose up -d
+```text docker compose up -d ```
 Pastikan container sudah berjalan dengan:
 docker ps
-
-4. Siapkan Tabel Database (psql)
+5. Siapkan Tabel Database (psql)
 Jika aplikasi belum membuat tabel otomatis, jalankan file schema.sql ke dalam container PostgreSQL:
-docker exec -i <nama_container_postgres> psql -U postgres -d kasir_toko < schema.sql
+```text docker exec -i <nama_container_postgres> psql -U postgres -d kasir_toko < schema.sql ```
 (Ganti <nama_container_postgres> sesuai nama container yang muncul di docker ps.)
 
-5. Jalankan Backend (Go)
-go mod tidy
-go run main.go
-
-6. Jalankan Frontend (TypeScript / Vite)
+6. Jalankan Backend (Go)
+```text go mod tidy ``` dan
+```text go run main.go ```
+8. Jalankan Frontend (TypeScript / Vite)
 Buka terminal baru, lalu masuk ke folder frontend:
+```text
 cd frontend
 npm install
 npm run dev
+```
 Buka URL lokal yang ditampilkan oleh Vite di browser.
 
-Menjalankan di Server Produksi (Opsional)
+## Menjalankan di Server Produksi (Opsional)
 Untuk deployment di server Linux seperti Debian:
 1.Build frontend untuk produksi:
-cd frontend
-npm run build
+```text cd frontend ```
+```text npm run build ```
 
 2.Jalankan binary backend Go (misalnya sebagai service systemd).
 3.Konfigurasi Nginx sebagai reverse proxy untuk menyajikan hasil build frontend (frontend/dist) dan meneruskan request API ke backend Go melalui HTTPS di port 8443.
 
-Endpoint API
-Method |	Endpoint |	Deskripsi
-GET |	/barang |	Mengambil daftar seluruh barang
-POST |	/barang |	Menambahkan barang baru
-PUT |	/barang?id={id} |	Memperbarui data barang berdasarkan ID
-DELETE	/barang?id={id} |	Menghapus barang berdasarkan ID
+## Endpoint API
+| Method | Endpoint | Deskripsi |
+| :--- | :--- | :--- |
+| `GET` | `/barang` | Mengambil daftar seluruh barang |
+| `POST` | `/barang` | Menambahkan barang baru |
+| `PUT` | `/barang?id={id}` | Memperbarui data barang berdasarkan ID |
+| `DELETE` | `/barang?id={id}` | Menghapus barang berdasarkan ID |
 
-Tangkapan Layar
+## Tangkapan Layar
 
-Tambahkan screenshot aplikasi di folder docs/ lalu arahkan path-nya di bawah ini.
+<img width="650" height="400" alt="Cuplikan layar 2026-12-25 122534" src="https://github.com/user-attachments/assets/f1819e8a-6269-486f-ab6a-974c2a7a654b" />
+<img width="650" height="400" alt="Cuplikan layar 2026-12-25 122549" src="https://github.com/user-attachments/assets/6ac06743-b1c5-4c05-8677-2b34de2cfd70" />
 
-Lisensi
 
+## Lisensi
 Proyek ini dibuat untuk keperluan pembelajaran dan portofolio.
 
